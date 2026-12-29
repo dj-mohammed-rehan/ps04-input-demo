@@ -737,6 +737,7 @@
     $('obsState').classList.remove('ok');
     renderSummary();
     renderChecks();
+    renderAlert();
   });
 
   $('obsConfirm').addEventListener('click', function () {
@@ -751,6 +752,7 @@
     $('obsState').classList.add('ok');
     renderSummary();
     renderChecks();
+    renderAlert();
   });
 
   $('obsClear').addEventListener('click', function () {
@@ -766,6 +768,7 @@
     $('obsState').classList.remove('ok');
     renderSummary();
     renderChecks();
+    renderAlert();
   });
 
   /* ------------------------------------------------------------------ *
