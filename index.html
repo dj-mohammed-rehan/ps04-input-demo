@@ -13,19 +13,25 @@
 <header class="topbar">
   <div class="seal" aria-hidden="true"><b>KSP</b><span>SHIVAMOGGA<br>DISTRICT</span></div>
   <div class="titles">
-    <h1>Check Post Entry Terminal</h1>
-    <p>PS-04 Election Check Post Management System <span class="sep">/</span> Input module demonstration build</p>
+    <h1 data-i18n="app.title">Check Post Entry Terminal</h1>
+    <p><span data-i18n="app.subtitle">PS-04 Election Check Post Management System</span> <span class="sep">/</span> <span data-i18n="app.subtitleSuffix">Input module demonstration build</span></p>
   </div>
   <dl class="postmeta">
-    <div><dt>Check post</dt><dd>CP-07 Holehonnur Border</dd></div>
-    <div><dt>Assembly segment</dt><dd>Bhadravati</dd></div>
-    <div><dt>Shift</dt><dd>30 Dec 2026, 06:00 to 14:00</dd></div>
+    <div><dt data-i18n="meta.post">Check post</dt><dd data-i18n="meta.postValue">CP-07 Holehonnur Border</dd></div>
+    <div><dt data-i18n="meta.segment">Assembly segment</dt><dd data-i18n="meta.segmentValue">Bhadravati</dd></div>
+    <div><dt data-i18n="meta.shift">Shift</dt><dd data-i18n="meta.shiftValue">30 Dec 2026, 06:00 to 14:00</dd></div>
   </dl>
+  <div class="uilang" role="group" aria-label="Interface language">
+    <span class="uilang-label" data-i18n="uiLang.label">Interface</span>
+    <button type="button" data-uilang="en" aria-pressed="true">EN</button>
+    <button type="button" data-uilang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+    <button type="button" data-uilang="hi" aria-pressed="false">हिन्दी</button>
+  </div>
 </header>
 
 <div class="strip">
-  <span class="strip-item"><b>Demo build</b> Three input methods: dictation, document reading, vehicle plate reading</span>
-  <span class="strip-item">Nothing here leaves the browser except the speech audio the browser itself sends</span>
+  <span class="strip-item"><b data-i18n="strip.demo">Demo build</b> <span data-i18n="strip.demoText">Four inputs: dictation, document reading, vehicle plate reading, alert forwarding</span></span>
+  <span class="strip-item" data-i18n="strip.privacy">Nothing here leaves the browser except the speech audio the browser itself sends</span>
   <span class="strip-item mono" id="clock">--:--</span>
 </div>
 
@@ -37,15 +43,15 @@
     <section class="panel" id="panel-vehicle">
       <header class="panel-head">
         <span class="num">01</span>
-        <h2>Vehicle and plate</h2>
-        <span class="head-note">Photograph the vehicle, then check the number it read</span>
+        <h2 data-i18n="sec1.title">Vehicle and plate</h2>
+        <span class="head-note" data-i18n="sec1.note">Photograph the vehicle, then check the number it read</span>
       </header>
 
       <div class="panel-body">
 
         <div class="field" id="field-reg">
           <div class="field-head">
-            <label for="regNumber">Registration number</label>
+            <label for="regNumber" data-i18n="field.reg">Registration number</label>
             <span class="chip" id="chip-reg" data-src="empty">NOT ENTERED</span>
           </div>
           <div class="field-line">
@@ -53,28 +59,28 @@
                    placeholder="KA 14 MH 4821" maxlength="16" aria-describedby="reg-help">
             <button type="button" class="btn confirm" data-confirm="reg" hidden>Confirm</button>
           </div>
-          <p class="field-help" id="reg-help">Typed or read from a photo. Dictation is not offered for this field.</p>
+          <p class="field-help" id="reg-help" data-i18n="field.regHelp">Typed or read from a photo. Dictation is not offered for this field.</p>
         </div>
 
         <div class="capture" id="vehCapture">
           <div class="capture-bar">
             <label class="filebtn">
               <input type="file" id="vehFile" accept="image/*,video/*">
-              <span>Choose photo or video</span>
+              <span data-i18n="capture.chooseVehicle">Choose photo or video</span>
             </label>
-            <button type="button" class="btn" id="vehSample">Load sample vehicle photo</button>
-            <span class="hint">A video is read from a single frame.</span>
+            <button type="button" class="btn" id="vehSample" data-i18n="capture.sampleVehicle">Load sample vehicle photo</button>
+            <span class="hint" data-i18n="capture.vehicleHint">A video is read from a single frame.</span>
           </div>
 
           <div class="frame" id="vehFrame" hidden>
             <div class="canvas-wrap" id="vehCanvasWrap">
               <canvas id="vehCanvas"></canvas>
-              <div class="crop-hint" id="vehCropHint">Drag a box over the plate to read it again</div>
+              <div class="crop-hint" id="vehCropHint" data-i18n="capture.cropHint">Drag a box over the plate to read it again</div>
             </div>
             <div class="frame-bar">
               <span id="vehFrameNote"></span>
-              <button type="button" class="btn small" id="vehCropRead" disabled>Read selected area</button>
-              <button type="button" class="btn small" id="vehClear">Remove</button>
+              <button type="button" class="btn small" id="vehCropRead" disabled data-i18n="capture.readArea">Read selected area</button>
+              <button type="button" class="btn small" id="vehClear" data-i18n="capture.remove">Remove</button>
             </div>
           </div>
 
@@ -88,14 +94,14 @@
 
         <div class="field" id="field-colour">
           <div class="field-head">
-            <label for="colour">Vehicle colour</label>
+            <label for="colour" data-i18n="field.colour">Vehicle colour</label>
             <span class="chip" id="chip-colour" data-src="empty">NOT ENTERED</span>
           </div>
           <div class="field-line">
             <input id="colour" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="White" maxlength="24">
             <button type="button" class="btn confirm" data-confirm="colour" hidden>Confirm</button>
           </div>
-          <p class="field-help">Estimated from the photograph, not typed. Make, model and body class are not guessed from a picture.</p>
+          <p class="field-help" data-i18n="field.colourHelp">Estimated from the photograph, not typed. Make, model and body class are not guessed from a picture.</p>
         </div>
 
       </div>
@@ -105,38 +111,38 @@
     <section class="panel" id="panel-document">
       <header class="panel-head">
         <span class="num">02</span>
-        <h2>Printed document</h2>
-        <span class="head-note">Photograph the RC or other printed paper, then check what it read</span>
+        <h2 data-i18n="sec2.title">Printed document</h2>
+        <span class="head-note" data-i18n="sec2.note">Photograph the RC or other printed paper, then check what it read</span>
       </header>
 
       <div class="panel-body">
 
         <div class="field" id="field-docnum">
           <div class="field-head">
-            <label for="docNumber">Document number</label>
+            <label for="docNumber" data-i18n="field.docNumber">Document number</label>
             <span class="chip" id="chip-docnum" data-src="typed">TYPED</span>
           </div>
           <div class="field-line">
             <input id="docNumber" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="Chassis or document reference" maxlength="32">
           </div>
-          <p class="field-help">Typed. Document numbers are not dictated and are not read from a photo.</p>
+          <p class="field-help" data-i18n="field.docNumberHelp">Typed. Document numbers are not dictated and are not read from a photo.</p>
         </div>
 
         <div class="capture" id="docCapture">
           <div class="capture-bar">
             <label class="filebtn">
               <input type="file" id="docFile" accept="image/*">
-              <span>Choose document photo</span>
+              <span data-i18n="capture.chooseDoc">Choose document photo</span>
             </label>
-            <button type="button" class="btn" id="docSample">Load sample RC</button>
-            <span class="hint">A print, or a straight photograph of the page on a flat surface.</span>
+            <button type="button" class="btn" id="docSample" data-i18n="capture.sampleDoc">Load sample RC</button>
+            <span class="hint" data-i18n="capture.docHint">A print, or a straight photograph of the page on a flat surface.</span>
           </div>
 
           <div class="frame" id="docFrame" hidden>
             <img id="docPreview" alt="Document being read">
             <div class="frame-bar">
               <span id="docFrameNote"></span>
-              <button type="button" class="btn small" id="docClear">Remove</button>
+              <button type="button" class="btn small" id="docClear" data-i18n="capture.remove">Remove</button>
             </div>
           </div>
 
@@ -148,21 +154,21 @@
           <div class="outcome" id="docOutcome" hidden></div>
 
           <details class="rawtext" id="docRawWrap" hidden>
-            <summary>Text as read from the document</summary>
+            <summary data-i18n="raw.summary">Text as read from the document</summary>
             <pre id="docRaw" class="mono"></pre>
           </details>
         </div>
 
         <div class="field" id="field-validity">
           <div class="field-head">
-            <label for="validity">Registration valid upto</label>
+            <label for="validity" data-i18n="field.validity">Registration valid upto</label>
             <span class="chip" id="chip-validity" data-src="empty">NOT ENTERED</span>
           </div>
           <div class="field-line">
             <input id="validity" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="DD-MM-YYYY" maxlength="10">
             <button type="button" class="btn confirm" data-confirm="validity" hidden>Confirm</button>
           </div>
-          <p class="field-help" id="validityHelp">Read from the document photo only. Left empty when the document cannot be read.</p>
+          <p class="field-help" id="validityHelp" data-i18n="field.validityHelp">Read from the document photo only. Left empty when the document cannot be read.</p>
         </div>
 
       </div>
@@ -172,8 +178,8 @@
     <section class="panel" id="panel-observation">
       <header class="panel-head">
         <span class="num">03</span>
-        <h2>Officer observation</h2>
-        <span class="head-note">What the officer saw, in the officer's own words</span>
+        <h2 data-i18n="sec3.title">Officer observation</h2>
+        <span class="head-note" data-i18n="sec3.note">What the officer saw, in the officer's own words</span>
       </header>
 
       <div class="panel-body">
@@ -181,40 +187,40 @@
         <div class="notice warn" id="speechSupport" hidden></div>
 
         <div class="field">
-          <div class="field-head"><label>Language spoken</label><span class="chip" id="chip-lang" data-src="typed">KANNADA</span></div>
+          <div class="field-head"><label data-i18n="field.language">Language spoken</label><span class="chip" id="chip-lang" data-src="typed">KANNADA</span></div>
           <div class="segmented" role="radiogroup" aria-label="Language spoken">
             <button type="button" role="radio" aria-checked="true" data-lang="kn-IN">ಕನ್ನಡ<span>Kannada</span></button>
             <button type="button" role="radio" aria-checked="false" data-lang="hi-IN">हिन्दी<span>Hindi</span></button>
             <button type="button" role="radio" aria-checked="false" data-lang="en-IN">English<span>English</span></button>
           </div>
-          <p class="field-help">Chosen before dictation starts and locked while the microphone is open.</p>
+          <p class="field-help" data-i18n="field.languageHelp">Chosen before dictation starts and locked while the microphone is open.</p>
         </div>
 
         <div class="record-row" id="recordRow">
-          <button type="button" class="btn rec" id="recBtn"><span class="dot"></span><span id="recBtnText">Start dictation</span></button>
+          <button type="button" class="btn rec" id="recBtn"><span class="dot"></span><span id="recBtnText" data-i18n="btn.startDictation">Start dictation</span></button>
           <span class="timer mono" id="recTimer">00:00</span>
-          <span class="rec-status" id="recStatus">Ready</span>
+          <span class="rec-status" id="recStatus" data-i18n="rec.ready">Ready</span>
         </div>
 
         <div class="live mono" id="recLive" hidden></div>
 
         <div class="readback" id="readback">
           <div class="readback-head">
-            <strong>Read back before it is used</strong>
+            <strong data-i18n="readback.title">Read back before it is used</strong>
             <span class="chip" id="readbackLang" data-src="typed">KANNADA</span>
           </div>
           <textarea id="obsText" rows="4" spellcheck="false" placeholder="The transcript appears here after dictation. The officer can also type in this box."></textarea>
           <div class="readback-actions">
-            <button type="button" class="btn primary" id="obsConfirm">Confirm transcript</button>
-            <button type="button" class="btn" id="obsClear">Dictate again</button>
-            <span class="confirm-state" id="obsState">Not confirmed</span>
+            <button type="button" class="btn primary" id="obsConfirm" data-i18n="btn.confirmTranscript">Confirm transcript</button>
+            <button type="button" class="btn" id="obsClear" data-i18n="btn.dictateAgain">Dictate again</button>
+            <span class="confirm-state" id="obsState" data-i18n="state.notConfirmed">Not confirmed</span>
           </div>
         </div>
 
         <div class="notes">
-          <p class="note"><b>Typed, not dictated:</b> registration numbers, cash amounts and document numbers. One misheard digit is the kind of error a check post cannot afford.</p>
-          <p class="note" id="speechPrivacy"><b>Audio leaves this device.</b> The browser sends the recording to its own speech service for recognition. A quiet place and a close microphone give the best result, so dictation stays optional and the field can always be typed.</p>
-          <p class="note"><b>No translation.</b> The transcript is stored in the language spoken and the language is recorded on the entry. A translation, if one is ever added, belongs beside the original and never in place of it.</p>
+          <p class="note"><b data-i18n="notes.typed">Typed, not dictated:</b> <span data-i18n="notes.typedBody">registration numbers, cash amounts and document numbers. One misheard digit is the kind of error a check post cannot afford.</span></p>
+          <p class="note" id="speechPrivacy"><b data-i18n="notes.audio">Audio leaves this device.</b> <span data-i18n="notes.audioBody">The browser sends the recording to its own speech service for recognition. A quiet place and a close microphone give the best result, so dictation stays optional and the field can always be typed.</span></p>
+          <p class="note"><b data-i18n="notes.noTranslation">No translation.</b> <span data-i18n="notes.noTranslationBody">The transcript is stored in the language spoken and the language is recorded on the entry. A translation, if one is ever added, belongs beside the original and never in place of it.</span></p>
         </div>
 
       </div>
@@ -224,15 +230,15 @@
     <section class="panel" id="panel-alert">
       <header class="panel-head">
         <span class="num">04</span>
-        <h2>Alert to the next check post</h2>
-        <span class="head-note">What the next post receives, exactly as it was captured here</span>
+        <h2 data-i18n="sec4.title">Alert to the next check post</h2>
+        <span class="head-note" data-i18n="sec4.note">What the next post receives, exactly as it was captured here</span>
       </header>
 
       <div class="panel-body">
 
         <div class="alert-controls">
           <div class="field">
-            <div class="field-head"><label for="alertTo">Send to</label></div>
+            <div class="field-head"><label for="alertTo" data-i18n="alert.to">Send to</label></div>
             <select id="alertTo" class="mono">
               <option value="CP-09 Bhadravati Bypass">CP-09 Bhadravati Bypass</option>
               <option value="CP-11 Anandapura Cross">CP-11 Anandapura Cross</option>
@@ -240,16 +246,16 @@
             </select>
           </div>
           <div class="field">
-            <div class="field-head"><label for="alertDirection">Direction of travel</label></div>
+            <div class="field-head"><label for="alertDirection" data-i18n="alert.direction">Direction of travel</label></div>
             <select id="alertDirection">
-              <option value="towards Bhadravati">Towards Bhadravati</option>
-              <option value="towards Shivamogga">Towards Shivamogga</option>
+              <option value="towards Bhadravati" data-i18n="alert.dirA">Towards Bhadravati</option>
+              <option value="towards Shivamogga" data-i18n="alert.dirB">Towards Shivamogga</option>
             </select>
           </div>
         </div>
 
         <div class="field">
-          <div class="field-head"><label for="alertReason">Reason for the alert</label></div>
+          <div class="field-head"><label for="alertReason" data-i18n="alert.reason">Reason for the alert</label></div>
           <div class="field-line">
             <input id="alertReason" type="text" autocomplete="off" placeholder="For example: document expired, load not covered, vehicle turned back">
           </div>
@@ -266,19 +272,19 @@
         </div>
 
         <div class="alert-actions">
-          <button type="button" class="btn primary" id="alertSend" disabled>Send alert</button>
-          <span class="alert-state" id="alertState">Save the entry first. An alert carries confirmed data only.</span>
+          <button type="button" class="btn primary" id="alertSend" disabled data-i18n="alert.send">Send alert</button>
+          <span class="alert-state" id="alertState" data-i18n="alert.saveFirst">Save the entry first. An alert carries confirmed data only.</span>
         </div>
 
-        <p class="note">This demonstration has no server. The alert is written into this browser and shown exactly as the next post would receive it. In the PS-04 build it posts to the alerts endpoint.</p>
+        <p class="note" data-i18n="alert.demoNote">This demonstration has no server. The alert is written into this browser and shown exactly as the next post would receive it. In the PS-04 build it posts to the alerts endpoint.</p>
 
         <details class="rawtext" id="alertPayloadWrap" hidden>
-          <summary>Payload</summary>
+          <summary data-i18n="alert.payload">Payload</summary>
           <pre id="alertPayload" class="mono"></pre>
         </details>
 
         <div class="log" id="alertLogWrap" hidden>
-          <h3 class="side-h">Queued alerts this session</h3>
+          <h3 class="side-h" data-i18n="alert.queued">Queued alerts this session</h3>
           <ol id="alertLog"></ol>
         </div>
 
@@ -292,36 +298,36 @@
     <section class="panel sticky">
       <header class="panel-head">
         <span class="num">05</span>
-        <h2>Check post entry</h2>
+        <h2 data-i18n="aside.title">Check post entry</h2>
       </header>
 
       <div class="panel-body">
 
         <table class="record-table">
           <tbody>
-            <tr><th>Registration</th><td id="sum-reg" class="mono">not entered</td></tr>
-            <tr><th>Registration source</th><td id="sum-regsrc">typed</td></tr>
-            <tr><th>Colour</th><td id="sum-colour">not entered</td></tr>
-            <tr><th>Document number</th><td id="sum-docnum" class="mono">not entered</td></tr>
-            <tr><th>Valid upto</th><td id="sum-validity" class="mono">not entered</td></tr>
-            <tr><th>Observation</th><td id="sum-obs">not recorded</td></tr>
-            <tr><th>Language</th><td id="sum-lang">Kannada (kn-IN)</td></tr>
+            <tr><th data-i18n="sum.registration">Registration</th><td id="sum-reg" class="mono">not entered</td></tr>
+            <tr><th data-i18n="sum.registrationSource">Registration source</th><td id="sum-regsrc">typed</td></tr>
+            <tr><th data-i18n="sum.colour">Colour</th><td id="sum-colour">not entered</td></tr>
+            <tr><th data-i18n="sum.docNumber">Document number</th><td id="sum-docnum" class="mono">not entered</td></tr>
+            <tr><th data-i18n="sum.validity">Valid upto</th><td id="sum-validity" class="mono">not entered</td></tr>
+            <tr><th data-i18n="sum.observation">Observation</th><td id="sum-obs">not recorded</td></tr>
+            <tr><th data-i18n="sum.language">Language</th><td id="sum-lang">Kannada (kn-IN)</td></tr>
           </tbody>
         </table>
 
-        <h3 class="side-h">Before save</h3>
+        <h3 class="side-h" data-i18n="checks.title">Before save</h3>
         <ul class="checks" id="checks"></ul>
 
-        <button type="button" class="btn primary wide" id="saveBtn" disabled>Save check post entry</button>
+        <button type="button" class="btn primary wide" id="saveBtn" disabled data-i18n="save.button">Save check post entry</button>
         <p class="savenote" id="saveNote">Complete the checks above.</p>
 
         <div class="saved" id="savedBox" hidden>
-          <h3 class="side-h">Saved entry</h3>
+          <h3 class="side-h" data-i18n="saved.title">Saved entry</h3>
           <pre class="mono" id="savedJson"></pre>
         </div>
 
         <div class="log" id="logWrap" hidden>
-          <h3 class="side-h">Entries this session</h3>
+          <h3 class="side-h" data-i18n="log.title">Entries this session</h3>
           <ol id="logList"></ol>
         </div>
 
@@ -332,8 +338,8 @@
 </main>
 
 <footer class="foot">
-  <p>Demonstration build for PS-04. Fields marked as read from a document or a photograph are filled by the browser, held for the officer's confirmation, and never saved unconfirmed.</p>
-  <p class="attrib">Sample vehicle photograph: Abdulla Al Muhairi, CC BY 2.0, via Wikimedia Commons. Sample RC is a synthetic document.</p>
+  <p data-i18n="footer.line">Demonstration build for PS-04. </p>
+  <p class="attrib" data-i18n="footer.attrib">Sample vehicle photograph: </p>
 </footer>
 
 <noscript><p class="noscript">This page needs JavaScript. Both input methods run inside the browser.</p></noscript>
@@ -341,6 +347,8 @@
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="sample-images.js"></script>
 <script src="i18n.js"></script>
+<script src="i18n.kn.js"></script>
+<script src="i18n.hi.js"></script>
 <script src="ocr-engine.js"></script>
 <script src="voice-input.js"></script>
 <script src="vehicle-plate.js"></script>
