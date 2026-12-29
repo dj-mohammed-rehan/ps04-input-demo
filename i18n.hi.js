@@ -106,6 +106,8 @@
     'alert.sentAt': 'समय',
     'alert.again': 'एक और अलर्ट भेजें',
     'alert.none': 'भेजने के लिए अभी कुछ नहीं।',
+    'receiver.tag': 'अगला पोस्ट देखता है',
+    'receiver.note': 'नीचे का हर मान इस पोस्ट के अधिकारी ने पुष्टि किया है।',
     'alert.field.plate': 'पंजीकरण',
     'alert.field.colour': 'रंग',
     'alert.field.validity': 'वैधता तिथि',
