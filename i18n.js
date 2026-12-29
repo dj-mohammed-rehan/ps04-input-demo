@@ -86,6 +86,8 @@
       'rec.live': 'Listening...',
       'readback.title': 'Read back before it is used',
       'readback.placeholder': 'The transcript appears here after dictation. The officer can also type in this box.',
+      'btn.confirm': 'Confirm',
+      'btn.confirmed': 'Confirmed',
       'btn.confirmTranscript': 'Confirm transcript',
       'btn.confirmTyped': 'Confirm typed observation',
       'btn.dictateAgain': 'Dictate again',
