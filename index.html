@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PS-04 Check Post Entry Terminal (demonstration build)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2a43'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='17' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="console.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="seal" aria-hidden="true"><b>KSP</b><span>SHIVAMOGGA<br>DISTRICT</span></div>
+  <div class="titles">
+    <h1>Check Post Entry Terminal</h1>
+    <p>PS-04 Election Check Post Management System <span class="sep">/</span> Input module demonstration build</p>
+  </div>
+  <dl class="postmeta">
+    <div><dt>Check post</dt><dd>CP-07 Holehonnur Border</dd></div>
+    <div><dt>Assembly segment</dt><dd>Bhadravati</dd></div>
+    <div><dt>Shift</dt><dd>30 Dec 2026, 06:00 to 14:00</dd></div>
+  </dl>
+</header>
+
+<div class="strip">
+  <span class="strip-item"><b>Demo build</b> Three input methods: dictation, document reading, vehicle plate reading</span>
+  <span class="strip-item">Nothing here leaves the browser except the speech audio the browser itself sends</span>
+  <span class="strip-item mono" id="clock">--:--</span>
+</div>
+
+<main class="layout">
+
+  <div class="col">
+
+    <!-- ============ 01 VEHICLE ============ -->
+    <section class="panel" id="panel-vehicle">
+      <header class="panel-head">
+        <span class="num">01</span>
+        <h2>Vehicle and plate</h2>
+        <span class="head-note">Photograph the vehicle, then check the number it read</span>
+      </header>
+
+      <div class="panel-body">
+
+        <div class="field" id="field-reg">
+          <div class="field-head">
+            <label for="regNumber">Registration number</label>
+            <span class="chip" id="chip-reg" data-src="empty">NOT ENTERED</span>
+          </div>
+          <div class="field-line">
+            <input id="regNumber" class="mono" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="KA 14 MH 4821" maxlength="16" aria-describedby="reg-help">
+            <button type="button" class="btn confirm" data-confirm="reg" hidden>Confirm</button>
+          </div>
+          <p class="field-help" id="reg-help">Typed or read from a photo. Dictation is not offered for this field.</p>
+        </div>
+
+        <div class="capture" id="vehCapture">
+          <div class="capture-bar">
+            <label class="filebtn">
+              <input type="file" id="vehFile" accept="image/*,video/*">
+              <span>Choose photo or video</span>
+            </label>
+            <button type="button" class="btn" id="vehSample">Load sample vehicle photo</button>
+            <span class="hint">A video is read from a single frame.</span>
+          </div>
+
+          <div class="frame" id="vehFrame" hidden>
+            <div class="canvas-wrap" id="vehCanvasWrap">
+              <canvas id="vehCanvas"></canvas>
+              <div class="crop-hint" id="vehCropHint">Drag a box over the plate to read it again</div>
+            </div>
+            <div class="frame-bar">
+              <span id="vehFrameNote"></span>
+              <button type="button" class="btn small" id="vehCropRead" disabled>Read selected area</button>
+              <button type="button" class="btn small" id="vehClear">Remove</button>
+            </div>
+          </div>
+
+          <div class="progress" id="vehProgress" hidden>
+            <div class="bar"><i id="vehBar"></i></div>
+            <span class="progress-text" id="vehProgressText">Preparing</span>
+          </div>
+
+          <div class="outcome" id="vehOutcome" hidden></div>
+        </div>
+
+        <div class="field" id="field-colour">
+          <div class="field-head">
+            <label for="colour">Vehicle colour</label>
+            <span class="chip" id="chip-colour" data-src="empty">NOT ENTERED</span>
+          </div>
+          <div class="field-line">
+            <input id="colour" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="White" maxlength="24">
+            <button type="button" class="btn confirm" data-confirm="colour" hidden>Confirm</button>
+          </div>
+          <p class="field-help">Estimated from the photograph, not typed. Make, model and body class are not guessed from a picture.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 02 DOCUMENT ============ -->
+    <section class="panel" id="panel-document">
+      <header class="panel-head">
+        <span class="num">02</span>
+        <h2>Printed document</h2>
+        <span class="head-note">Photograph the RC or other printed paper, then check what it read</span>
+      </header>
+
+      <div class="panel-body">
+
+        <div class="field" id="field-docnum">
+          <div class="field-head">
+            <label for="docNumber">Document number</label>
+            <span class="chip" id="chip-docnum" data-src="typed">TYPED</span>
+          </div>
+          <div class="field-line">
+            <input id="docNumber" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="Chassis or document reference" maxlength="32">
+          </div>
+          <p class="field-help">Typed. Document numbers are not dictated and are not read from a photo.</p>
+        </div>
+
+        <div class="capture" id="docCapture">
+          <div class="capture-bar">
+            <label class="filebtn">
+              <input type="file" id="docFile" accept="image/*">
+              <span>Choose document photo</span>
+            </label>
+            <button type="button" class="btn" id="docSample">Load sample RC</button>
+            <span class="hint">A print, or a straight photograph of the page on a flat surface.</span>
+          </div>
+
+          <div class="frame" id="docFrame" hidden>
+            <img id="docPreview" alt="Document being read">
+            <div class="frame-bar">
+              <span id="docFrameNote"></span>
+              <button type="button" class="btn small" id="docClear">Remove</button>
+            </div>
+          </div>
+
+          <div class="progress" id="docProgress" hidden>
+            <div class="bar"><i id="docBar"></i></div>
+            <span class="progress-text" id="docProgressText">Preparing</span>
+          </div>
+
+          <div class="outcome" id="docOutcome" hidden></div>
+
+          <details class="rawtext" id="docRawWrap" hidden>
+            <summary>Text as read from the document</summary>
+            <pre id="docRaw" class="mono"></pre>
+          </details>
+        </div>
+
+        <div class="field" id="field-validity">
+          <div class="field-head">
+            <label for="validity">Registration valid upto</label>
+            <span class="chip" id="chip-validity" data-src="empty">NOT ENTERED</span>
+          </div>
+          <div class="field-line">
+            <input id="validity" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="DD-MM-YYYY" maxlength="10">
+            <button type="button" class="btn confirm" data-confirm="validity" hidden>Confirm</button>
+          </div>
+          <p class="field-help" id="validityHelp">Read from the document photo only. Left empty when the document cannot be read.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 03 OBSERVATION ============ -->
+    <section class="panel" id="panel-observation">
+      <header class="panel-head">
+        <span class="num">03</span>
+        <h2>Officer observation</h2>
+        <span class="head-note">What the officer saw, in the officer's own words</span>
+      </header>
+
+      <div class="panel-body">
+
+        <div class="notice warn" id="speechSupport" hidden></div>
+
+        <div class="field">
+          <div class="field-head"><label>Language spoken</label><span class="chip" id="chip-lang" data-src="typed">KANNADA</span></div>
+          <div class="segmented" role="radiogroup" aria-label="Language spoken">
+            <button type="button" role="radio" aria-checked="true" data-lang="kn-IN">ಕನ್ನಡ<span>Kannada</span></button>
+            <button type="button" role="radio" aria-checked="false" data-lang="hi-IN">हिन्दी<span>Hindi</span></button>
+            <button type="button" role="radio" aria-checked="false" data-lang="en-IN">English<span>English</span></button>
+          </div>
+          <p class="field-help">Chosen before dictation starts and locked while the microphone is open.</p>
+        </div>
+
+        <div class="record-row" id="recordRow">
+          <button type="button" class="btn rec" id="recBtn"><span class="dot"></span><span id="recBtnText">Start dictation</span></button>
+          <span class="timer mono" id="recTimer">00:00</span>
+          <span class="rec-status" id="recStatus">Ready</span>
+        </div>
+
+        <div class="live mono" id="recLive" hidden></div>
+
+        <div class="readback" id="readback">
+          <div class="readback-head">
+            <strong>Read back before it is used</strong>
+            <span class="chip" id="readbackLang" data-src="typed">KANNADA</span>
+          </div>
+          <textarea id="obsText" rows="4" spellcheck="false" placeholder="The transcript appears here after dictation. The officer can also type in this box."></textarea>
+          <div class="readback-actions">
+            <button type="button" class="btn primary" id="obsConfirm">Confirm transcript</button>
+            <button type="button" class="btn" id="obsClear">Dictate again</button>
+            <span class="confirm-state" id="obsState">Not confirmed</span>
+          </div>
+        </div>
+
+        <div class="notes">
+          <p class="note"><b>Typed, not dictated:</b> registration numbers, cash amounts and document numbers. One misheard digit is the kind of error a check post cannot afford.</p>
+          <p class="note" id="speechPrivacy"><b>Audio leaves this device.</b> The browser sends the recording to its own speech service for recognition. A quiet place and a close microphone give the best result, so dictation stays optional and the field can always be typed.</p>
+          <p class="note"><b>No translation.</b> The transcript is stored in the language spoken and the language is recorded on the entry. A translation, if one is ever added, belongs beside the original and never in place of it.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 04 ALERT ============ -->
+    <section class="panel" id="panel-alert">
+      <header class="panel-head">
+        <span class="num">04</span>
+        <h2>Alert to the next check post</h2>
+        <span class="head-note">What the next post receives, exactly as it was captured here</span>
+      </header>
+
+      <div class="panel-body">
+
+        <div class="alert-controls">
+          <div class="field">
+            <div class="field-head"><label for="alertTo">Send to</label></div>
+            <select id="alertTo" class="mono">
+              <option value="CP-09 Bhadravati Bypass">CP-09 Bhadravati Bypass</option>
+              <option value="CP-11 Anandapura Cross">CP-11 Anandapura Cross</option>
+              <option value="CP-02 Shivamogga City Gate">CP-02 Shivamogga City Gate</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="alertDirection">Direction of travel</label></div>
+            <select id="alertDirection">
+              <option value="towards Bhadravati">Towards Bhadravati</option>
+              <option value="towards Shivamogga">Towards Shivamogga</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="alertReason">Reason for the alert</label></div>
+          <div class="field-line">
+            <input id="alertReason" type="text" autocomplete="off" placeholder="For example: document expired, load not covered, vehicle turned back">
+          </div>
+        </div>
+
+        <div class="receiver">
+          <div class="receiver-head">
+            <span class="receiver-tag">NEXT POST SEES</span>
+            <strong id="receiverTo">CP-09 Bhadravati Bypass</strong>
+            <span class="receiver-from" id="receiverFrom">from CP-07 Holehonnur Border</span>
+          </div>
+          <dl class="receiver-grid" id="receiverGrid"></dl>
+          <p class="receiver-note" id="receiverNote">Every value below was confirmed by the officer at this post.</p>
+        </div>
+
+        <div class="alert-actions">
+          <button type="button" class="btn primary" id="alertSend" disabled>Send alert</button>
+          <span class="alert-state" id="alertState">Save the entry first. An alert carries confirmed data only.</span>
+        </div>
+
+        <p class="note">This demonstration has no server. The alert is written into this browser and shown exactly as the next post would receive it. In the PS-04 build it posts to the alerts endpoint.</p>
+
+        <details class="rawtext" id="alertPayloadWrap" hidden>
+          <summary>Payload</summary>
+          <pre id="alertPayload" class="mono"></pre>
+        </details>
+
+        <div class="log" id="alertLogWrap" hidden>
+          <h3 class="side-h">Queued alerts this session</h3>
+          <ol id="alertLog"></ol>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ 05 RECORD ============ -->
+  <aside class="col-side">
+    <section class="panel sticky">
+      <header class="panel-head">
+        <span class="num">05</span>
+        <h2>Check post entry</h2>
+      </header>
+
+      <div class="panel-body">
+
+        <table class="record-table">
+          <tbody>
+            <tr><th>Registration</th><td id="sum-reg" class="mono">not entered</td></tr>
+            <tr><th>Registration source</th><td id="sum-regsrc">typed</td></tr>
+            <tr><th>Colour</th><td id="sum-colour">not entered</td></tr>
+            <tr><th>Document number</th><td id="sum-docnum" class="mono">not entered</td></tr>
+            <tr><th>Valid upto</th><td id="sum-validity" class="mono">not entered</td></tr>
+            <tr><th>Observation</th><td id="sum-obs">not recorded</td></tr>
+            <tr><th>Language</th><td id="sum-lang">Kannada (kn-IN)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="side-h">Before save</h3>
+        <ul class="checks" id="checks"></ul>
+
+        <button type="button" class="btn primary wide" id="saveBtn" disabled>Save check post entry</button>
+        <p class="savenote" id="saveNote">Complete the checks above.</p>
+
+        <div class="saved" id="savedBox" hidden>
+          <h3 class="side-h">Saved entry</h3>
+          <pre class="mono" id="savedJson"></pre>
+        </div>
+
+        <div class="log" id="logWrap" hidden>
+          <h3 class="side-h">Entries this session</h3>
+          <ol id="logList"></ol>
+        </div>
+
+      </div>
+    </section>
+  </aside>
+
+</main>
+
+<footer class="foot">
+  <p>Demonstration build for PS-04. Fields marked as read from a document or a photograph are filled by the browser, held for the officer's confirmation, and never saved unconfirmed.</p>
+  <p class="attrib">Sample vehicle photograph: Abdulla Al Muhairi, CC BY 2.0, via Wikimedia Commons. Sample RC is a synthetic document.</p>
+</footer>
+
+<noscript><p class="noscript">This page needs JavaScript. Both input methods run inside the browser.</p></noscript>
+
+<script src="tesseract.min.js"></script>
+<script src="i18n.js"></script>
+<script src="ocr-engine.js"></script>
+<script src="voice-input.js"></script>
+<script src="vehicle-plate.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
