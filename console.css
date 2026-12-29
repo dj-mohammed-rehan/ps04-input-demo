@@ -510,3 +510,30 @@ select:focus { outline: 2px solid rgba(11,92,173,.35); border-color: var(--focus
   .receiver-grid { grid-template-columns: 1fr; }
   .receiver-grid dt { border-bottom: 0; padding-bottom: 0; }
 }
+
+/* ---------- interface language ---------- */
+
+.uilang { display: flex; align-items: center; gap: 4px; }
+.uilang-label {
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  margin-right: 2px;
+}
+.uilang button {
+  padding: 3px 8px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255,255,255,.85);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.uilang button:hover { background: rgba(255,255,255,.12); }
+.uilang button[aria-pressed="true"] { background: #fff; color: var(--navy); border-color: #fff; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .uilang { order: 3; }
+  .uilang-label { display: none; }
+}
