@@ -462,6 +462,7 @@
     var img = new Image();
     img.onload = function () { showVehicle(img, 'Sample vehicle photograph'); };
     img.onerror = function () { vehOutcome('<p><b>The sample photograph did not load.</b></p>', 'bad'); };
+    img.crossOrigin = 'anonymous';
     img.src = window.PS04_SAMPLES.vehicle;
   });
 
