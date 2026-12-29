@@ -13,6 +13,7 @@
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
+  var T = function (key, values) { return window.CP.i18n.t(key, values); };
 
   function esc(value) {
     return String(value == null ? '' : value)
@@ -44,25 +45,22 @@
    * Field rendering
    * ------------------------------------------------------------------ */
 
-  var CHIP_TEXT = {
-    empty: 'NOT ENTERED',
-    typed: 'TYPED',
-    document: 'READ FROM DOCUMENT',
-    vehicle: 'READ FROM VEHICLE PHOTO'
-  };
+  function chipText(kind) {
+    return { empty: T('src.empty'), typed: T('src.typed'), document: T('src.document'), vehicle: T('src.vehicle') }[kind];
+  }
 
   function chipFor(key) {
     var f = state.fields[key];
-    if (f.source === 'typed') return { text: 'TYPED', src: 'typed' };
-    if (f.source === 'empty') return { text: CHIP_TEXT.empty, src: 'empty' };
-    if (f.edited) return { text: 'EDITED, CONFIRM AGAIN', src: 'edited' };
+    if (f.source === 'typed') return { text: chipText('typed'), src: 'typed' };
+    if (f.source === 'empty') return { text: chipText('empty'), src: 'empty' };
+    if (f.edited) return { text: T('src.edited'), src: 'edited' };
     if (f.confirmed) {
       return {
-        text: 'CONFIRMED / ' + (f.source === 'document' ? 'DOCUMENT' : 'PHOTO'),
+        text: f.source === 'document' ? T('src.confirmedDocument') : T('src.confirmedPhoto'),
         src: 'confirmed'
       };
     }
-    return { text: CHIP_TEXT[f.source], src: f.source };
+    return { text: chipText(f.source), src: f.source };
   }
 
   function renderField(key) {
@@ -79,11 +77,11 @@
       btn.hidden = !needsConfirm && !f.confirmed;
       if (f.confirmed) {
         btn.hidden = false;
-        btn.textContent = 'Confirmed';
+        btn.textContent = T('btn.confirmed') || 'Confirmed';
         btn.classList.add('done');
         btn.disabled = true;
       } else {
-        btn.textContent = 'Confirm';
+        btn.textContent = T('btn.confirm') || 'Confirm';
         btn.classList.remove('done');
         btn.disabled = false;
       }
@@ -115,26 +113,26 @@
    * ------------------------------------------------------------------ */
 
   function sourceLabel(f) {
-    if (f.source === 'empty') return 'not entered';
-    if (f.source === 'typed') return 'typed by the officer';
-    var base = f.source === 'document' ? 'read from the document photo' : 'read from the vehicle photo';
-    if (f.edited) return base + ', edited by the officer, not yet confirmed';
-    return base + (f.confirmed ? ', confirmed' : ', not yet confirmed');
+    if (f.source === 'empty') return T('sum.notEntered');
+    if (f.source === 'typed') return T('src.sourceTyped');
+    var base = f.source === 'document' ? T('src.sourceDocument') : T('src.sourceVehicle');
+    if (f.edited) return base + ', ' + T('src.editedSuffix');
+    return base + (f.confirmed ? ', ' + T('src.confirmedSuffix') : ', ' + T('src.notConfirmedSuffix'));
   }
 
   function renderSummary() {
     var f = state.fields;
-    $('sum-reg').textContent = f.reg.value || 'not entered';
+    $('sum-reg').textContent = f.reg.value || T('sum.notEntered');
     $('sum-regsrc').textContent = sourceLabel(f.reg);
-    $('sum-colour').textContent = f.colour.value || 'not entered';
-    $('sum-docnum').textContent = f.docNumber.value || 'not entered';
-    $('sum-validity').textContent = f.validity.value || 'not entered';
+    $('sum-colour').textContent = f.colour.value || T('sum.notEntered');
+    $('sum-docnum').textContent = f.docNumber.value || T('sum.notEntered');
+    $('sum-validity').textContent = f.validity.value || T('sum.notEntered');
     $('sum-obs').textContent = state.obs.text
       ? state.obs.text.slice(0, 90) + (state.obs.text.length > 90 ? '...' : '')
-      : 'not recorded';
+      : T('sum.notRecorded');
     $('sum-lang').textContent = state.obs.source === 'voice'
       ? langLabel(state.obs.spokenLang || state.obs.lang)
-      : (state.obs.text ? 'not recorded, typed' : langLabel(state.obs.lang) + ' selected');
+      : (state.obs.text ? T('lang.notRecordedTyped') : langLabel(state.obs.lang) + ' ' + T('lang.selected'));
   }
 
   function langLabel(code) {
@@ -155,25 +153,25 @@
     var f = state.fields;
     var list = [];
 
-    list.push({ ok: !!f.reg.value, text: 'Registration number entered' });
+    list.push({ ok: !!f.reg.value, text: T('check.regEntered') });
 
     ['reg', 'colour', 'validity'].forEach(function (key) {
       var field = f[key];
       if (field.source !== 'document' && field.source !== 'vehicle') return;
-      var label = { reg: 'Registration number', colour: 'Vehicle colour', validity: 'Validity date' }[key];
+      var label = { reg: T('check.fieldReg'), colour: T('check.fieldColour'), validity: T('check.fieldValidity') }[key];
       list.push({
         ok: field.confirmed,
-        text: label + (field.edited ? ' confirmed after editing' : ' confirmed against the ' + (field.source === 'document' ? 'document' : 'photo'))
+        text: label + ' ' + (field.edited ? T('check.confirmedAfterEdit') : (field.source === 'document' ? T('check.confirmedAgainstDocument') : T('check.confirmedAgainstPhoto')))
       });
     });
 
     var conflict = plateDocConflict();
     if (conflict) {
-      list.push({ ok: false, text: 'Plate and document agree (' + conflict.plate + ' / ' + conflict.doc + ')' });
+      list.push({ ok: false, text: T('check.agree') + ' (' + conflict.plate + ' / ' + conflict.doc + ')' });
     }
 
-    list.push({ ok: !!state.obs.text, text: 'Observation recorded' });
-    list.push({ ok: !!state.obs.text && state.obs.confirmed, text: 'Observation read back and confirmed' });
+    list.push({ ok: !!state.obs.text, text: T('check.obsRecorded') });
+    list.push({ ok: !!state.obs.text && state.obs.confirmed, text: T('check.obsConfirmed') });
 
     return list;
   }
@@ -191,20 +189,20 @@
 
     if (state.saved) {
       btn.disabled = false;
-      btn.textContent = 'Start a new entry';
-      note.textContent = 'Entry saved. Nothing else is written until you start a new one.';
+      btn.textContent = T('save.newEntry');
+      note.textContent = T('save.saved');
       note.classList.add('ok');
       renderAlert();
       return;
     }
 
     btn.disabled = failing > 0;
-    btn.textContent = 'Save check post entry';
+    btn.textContent = T('save.button');
     if (failing === 0) {
-      note.textContent = 'All checks pass. The entry can be saved.';
+      note.textContent = T('save.allPass');
       note.classList.add('ok');
     } else {
-      note.textContent = failing + (failing === 1 ? ' check is outstanding.' : ' checks are outstanding.');
+      note.textContent = failing + ' ' + (failing === 1 ? T('save.outstandingOne') : T('save.outstandingMany'));
       note.classList.remove('ok');
     }
   }
@@ -314,7 +312,7 @@
     // the read back panel stays open: typing an observation is always allowed
     $('recLive').hidden = true;
     $('obsText').value = '';
-    $('obsState').textContent = 'Not confirmed';
+    $('obsState').textContent = T('state.notConfirmed');
     $('obsState').classList.remove('ok');
     renderField('reg');
     renderField('colour');
@@ -667,11 +665,11 @@
     dictation = window.CP.voice.create({
       start: function () {
         $('recBtn').classList.add('on');
-        $('recBtnText').textContent = 'Stop dictation';
-        setRecStatus('Listening in ' + langLabel(state.obs.lang).replace(/ \(.*\)/, ''));
+        $('recBtnText').textContent = T('btn.stopDictation');
+        setRecStatus(T('rec.listening') + ' ' + langLabel(state.obs.lang).replace(/ \(.*\)/, ''));
         setLangButtons(true);
         $('recLive').hidden = false;
-        $('recLive').textContent = 'Listening...';
+        $('recLive').textContent = T('rec.live');
       },
       partial: function (p) {
         $('recLive').innerHTML = esc(p.final) + (p.interim ? ' <span class="interim">' + esc(p.interim) + '</span>' : '');
@@ -688,11 +686,11 @@
       },
       end: function (result) {
         $('recBtn').classList.remove('on');
-        $('recBtnText').textContent = 'Start dictation';
+        $('recBtnText').textContent = T('btn.startDictation');
         setLangButtons(false);
         $('recLive').hidden = true;
         $('recTimer').textContent = fmtTime(timerSeconds);
-        setRecStatus(result.text ? 'Stopped. Read it back below.' : 'Nothing was recorded.');
+        setRecStatus(result.text ? T('rec.stopped') : T('rec.nothing'));
 
         if (!result.text) return;
         state.obs.spokenLang = result.lang;
@@ -702,7 +700,7 @@
         $('obsText').value = result.text;
         $('readbackLang').textContent = langLabel(result.lang).replace(/ \(.*\)/, '').toUpperCase();
         $('readback').hidden = false;
-        $('obsState').textContent = 'Not confirmed. Read it, correct it, then confirm.';
+        $('obsState').textContent = T('state.notConfirmedLong');
         $('obsState').classList.remove('ok');
         renderSummary();
         renderChecks();
@@ -716,7 +714,7 @@
       } else {
         timerSeconds = 0;
         $('recTimer').textContent = '00:00';
-        setRecStatus('Opening the microphone');
+        setRecStatus(T('rec.opening'));
         dictation.start();
       }
     });
@@ -733,7 +731,7 @@
     state.obs.text = $('obsText').value;
     state.obs.confirmed = false;
     if (!state.obs.source || state.obs.source === 'none') state.obs.source = 'typed';
-    $('obsState').textContent = 'Not confirmed. Read it, correct it, then confirm.';
+    $('obsState').textContent = T('state.notConfirmedLong');
     $('obsState').classList.remove('ok');
     renderSummary();
     renderChecks();
@@ -743,12 +741,12 @@
   $('obsConfirm').addEventListener('click', function () {
     state.obs.text = $('obsText').value.trim();
     if (!state.obs.text) {
-      $('obsState').textContent = 'There is nothing to confirm yet.';
+      $('obsState').textContent = T('state.nothingToConfirm');
       return;
     }
     state.obs.confirmed = true;
     state.obs.spokenLang = state.obs.spokenLang || state.obs.lang;
-    $('obsState').textContent = 'Confirmed by the officer at ' + new Date().toLocaleTimeString('en-IN', { hour12: false });
+    $('obsState').textContent = T('msg.confirmedAt') + ' ' + new Date().toLocaleTimeString('en-IN', { hour12: false });
     $('obsState').classList.add('ok');
     renderSummary();
     renderChecks();
@@ -763,7 +761,7 @@
     $('obsText').value = '';
     // the read back panel stays open
     $('recLive').hidden = true;
-    setRecStatus('Ready');
+    setRecStatus(T('rec.ready'));
     $('obsState').textContent = 'Not confirmed';
     $('obsState').classList.remove('ok');
     renderSummary();
@@ -882,44 +880,45 @@
     var f = state.fields;
     var voice = state.obs.source === 'voice';
     $('receiverTo').textContent = $('alertTo').value;
-    $('receiverFrom').textContent = 'from ' + POST.name;
+    $('receiverFrom').textContent = T('alert.field.from') + ' ' + POST.name;
 
     var valid = f.validity.iso;
     var status = '';
     if (valid) {
-      status = valid < new Date().toISOString().slice(0, 10) ? 'Document expired' : 'Document in date';
+      status = valid < new Date().toISOString().slice(0, 10) ? T('alert.expired') : T('alert.valid');
     }
 
+    var none = '<i>' + esc(T('alert.notRecorded')) + '</i>';
     var rows = '';
-    rows += receiverRow('Registration', f.reg.value ? '<b class="mono">' + esc(f.reg.value) + '</b>' : '<i>not recorded</i>',
+    rows += receiverRow(T('alert.field.plate'), f.reg.value ? '<b class="mono">' + esc(f.reg.value) + '</b>' : none,
       f.reg.value ? sourceLabel(f.reg) : '');
-    rows += receiverRow('Colour', f.colour.value ? esc(f.colour.value) : '<i>not recorded</i>', f.colour.value ? 'estimated from the photo' : '');
-    rows += receiverRow('Valid upto', f.validity.value ? '<b class="mono">' + esc(f.validity.value) + '</b>' : '<i>not recorded</i>', status);
-    rows += receiverRow('Observation', state.obs.text ? esc(state.obs.text) : '<i>not recorded</i>',
-      voice ? 'in ' + langLabel(state.obs.spokenLang || state.obs.lang) : (state.obs.text ? 'typed, no language recorded' : ''));
-    rows += receiverRow('Read from',
-      [state.plate.value ? 'plate photo (confidence ' + Math.round(state.plate.confidence || 0) + ')' : null,
-        state.document.registration || state.document.validity ? 'document photo (confidence ' + Math.round(state.document.confidence || 0) + ')' : null]
-        .filter(Boolean).join(', ') || '<i>no photo was read</i>', '');
-    rows += receiverRow('Raised at', esc(new Date().toLocaleString('en-IN', { hour12: false })), '');
+    rows += receiverRow(T('alert.field.colour'), f.colour.value ? esc(f.colour.value) : none, f.colour.value ? T('msg.colourEstimated').replace(':', '') : '');
+    rows += receiverRow(T('alert.field.validity'), f.validity.value ? '<b class="mono">' + esc(f.validity.value) + '</b>' : none, status);
+    rows += receiverRow(T('alert.field.obs'), state.obs.text ? esc(state.obs.text) : none,
+      voice ? langLabel(state.obs.spokenLang || state.obs.lang) : (state.obs.text ? T('lang.notRecordedTyped') : ''));
+    rows += receiverRow(T('alert.field.evidence'),
+      [state.plate.value ? 'plate photo (' + T('msg.plateConfidence') + ' ' + Math.round(state.plate.confidence || 0) + ')' : null,
+        state.document.registration || state.document.validity ? 'document photo (' + T('msg.plateConfidence') + ' ' + Math.round(state.document.confidence || 0) + ')' : null]
+        .filter(Boolean).join(', ') || none, '');
+    rows += receiverRow(T('alert.field.time'), esc(new Date().toLocaleString('en-IN', { hour12: false })), '');
     $('receiverGrid').innerHTML = rows;
 
     var btn = $('alertSend');
     var stateText = $('alertState');
     if (state.alerted) {
       btn.disabled = false;
-      btn.textContent = 'Send another alert';
-      stateText.textContent = 'Alert queued to ' + state.alertedTo + ' at ' + state.alertedAt + '.';
+      btn.textContent = T('alert.again');
+      stateText.textContent = T('alert.sent') + ' ' + state.alertedTo + ' ' + T('alert.sentAt') + ' ' + state.alertedAt + '.';
       stateText.classList.add('ok');
     } else if (!state.saved) {
       btn.disabled = true;
-      btn.textContent = 'Send alert';
-      stateText.textContent = 'Save the entry first. An alert carries confirmed data only.';
+      btn.textContent = T('alert.send');
+      stateText.textContent = T('alert.saveFirst');
       stateText.classList.remove('ok');
     } else {
       btn.disabled = false;
-      btn.textContent = 'Send alert';
-      stateText.textContent = 'The alert will carry every confirmed value above, in the language it was spoken.';
+      btn.textContent = T('alert.send');
+      stateText.textContent = T('alert.ready');
       stateText.classList.remove('ok');
     }
   }
@@ -962,6 +961,27 @@
       weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false
     });
   }
+
+  function setInterfaceLanguage(code) {
+    window.CP.i18n.set(code);
+    document.querySelectorAll('[data-uilang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.uilang === code ? 'true' : 'false');
+    });
+    ['reg', 'colour', 'docNumber', 'validity'].forEach(renderField);
+    renderSummary();
+    renderChecks();
+    renderAlert();
+    setRecStatus(T('rec.ready'));
+    if (state.obs.confirmed) {
+      $('obsState').textContent = T('msg.confirmedAt');
+    } else {
+      $('obsState').textContent = state.obs.text ? T('state.notConfirmedLong') : T('state.notConfirmed');
+    }
+  }
+
+  document.querySelectorAll('[data-uilang]').forEach(function (b) {
+    b.addEventListener('click', function () { setInterfaceLanguage(b.dataset.uilang); });
+  });
 
   selectLang('kn-IN');
   initVoice();
