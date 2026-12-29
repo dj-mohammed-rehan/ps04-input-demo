@@ -21,11 +21,13 @@
     <div><dt data-i18n="meta.segment">Assembly segment</dt><dd data-i18n="meta.segmentValue">Bhadravati</dd></div>
     <div><dt data-i18n="meta.shift">Shift</dt><dd data-i18n="meta.shiftValue">30 Dec 2026, 06:00 to 14:00</dd></div>
   </dl>
-  <div class="uilang" role="group" aria-label="Interface language">
-    <span class="uilang-label" data-i18n="uiLang.label">Interface</span>
-    <button type="button" data-uilang="en" aria-pressed="true">EN</button>
-    <button type="button" data-uilang="kn" aria-pressed="false">ಕನ್ನಡ</button>
-    <button type="button" data-uilang="hi" aria-pressed="false">हिन्दी</button>
+  <div class="uilang">
+    <label class="uilang-label" for="uiLang" data-i18n="uiLang.label">Interface</label>
+    <select id="uiLang" class="uilang-select">
+      <option value="en">English</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="hi">हिन्दी</option>
+    </select>
   </div>
 </header>
 
