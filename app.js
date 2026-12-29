@@ -364,22 +364,22 @@
 
     if (!f.value) {
       setField('reg', result.value, 'vehicle', result.confidence);
-      vehOutcome('<p><b>Number plate read:</b> ' + esc(result.value) + ' (confidence ' + Math.round(result.confidence) + ').</p>'
-        + '<p>The field is marked as read from the photo. Confirm it before the entry can be saved.</p>', 'ok');
+      vehOutcome('<p><b>' + esc(T('msg.plateRead')) + '</b> ' + esc(result.value) + ' (' + esc(T('msg.plateConfidence')) + ' ' + Math.round(result.confidence) + ').</p>'
+        + '<p>' + esc(T('msg.plateMarked')) + '</p>', 'ok');
     } else if (same) {
       setField('reg', result.value, f.source === 'document' ? 'document' : 'vehicle', f.confidence);
-      vehOutcome('<p><b>Number plate read:</b> ' + esc(result.value) + '. It matches the registration number already entered.</p>', 'ok');
+      vehOutcome('<p><b>' + esc(T('msg.plateRead')) + '</b> ' + esc(result.value) + '. ' + esc(T('msg.plateMatches')) + '</p>', 'ok');
     } else {
-      vehOutcome('<p><b>The plate does not match the field.</b></p>'
-        + '<p>Plate reads ' + esc(result.value) + ', the field says ' + esc(f.value) + '.</p>'
-        + '<p><button type="button" class="btn small" id="usePlate">Use the plate</button> '
-        + '<button type="button" class="btn small" id="keepField">Keep what is in the field</button></p>', 'warn');
+      vehOutcome('<p><b>' + esc(T('msg.plateMismatch')) + '</b></p>'
+        + '<p>' + esc(T('msg.plateMismatchBody', { plate: result.value, field: f.value })) + '</p>'
+        + '<p><button type="button" class="btn small" id="usePlate">' + esc(T('msg.usePlate')) + '</button> '
+        + '<button type="button" class="btn small" id="keepField">' + esc(T('msg.keepField')) + '</button></p>', 'warn');
       $('usePlate').onclick = function () {
         setField('reg', result.value, 'vehicle', result.confidence);
-        vehOutcome('<p><b>Field replaced with the plate read:</b> ' + esc(result.value) + '. Confirm it before saving.</p>', 'ok');
+        vehOutcome('<p><b>' + esc(T('msg.plateReplaced')) + '</b> ' + esc(result.value) + '</p>', 'ok');
       };
       $('keepField').onclick = function () {
-        vehOutcome('<p>The field was left as it was. The plate read is kept on the entry for the record.</p>', '');
+        vehOutcome('<p>' + esc(T('msg.keepFieldDone')) + '</p>', '');
       };
     }
     renderSummary();
@@ -391,11 +391,11 @@
     var f = state.fields.colour;
     if (colour.share >= 0.45 && !f.value) {
       setField('colour', colour.name, 'vehicle', Math.round(colour.share * 100));
-      return '<p><b>Colour estimated from the photo:</b> ' + esc(colour.name)
-        + ' (' + Math.round(colour.share * 100) + '% of the sampled area). An estimate, not a reading. Confirm or correct it.</p>';
+      return '<p><b>' + esc(T('msg.colourEstimated')) + '</b> ' + esc(colour.name) + '. '
+        + esc(T('msg.colourEstimatedBody', { share: Math.round(colour.share * 100) })) + '</p>';
     }
-    return '<p><b>Colour not filled.</b> The photograph was too mixed for a colour estimate to be worth anything ('
-      + esc(colour.name) + ' leads at only ' + Math.round(colour.share * 100) + '%), so the field was left alone. Type it if it matters.</p>';
+    return '<p><b>' + esc(T('msg.colourNotFilled')) + '</b> '
+      + esc(T('msg.colourNotFilledBody', { name: colour.name, share: Math.round(colour.share * 100) })) + '</p>';
   }
 
   function runVehicleRead() {
@@ -406,10 +406,10 @@
       if (result.status === 'low') {
         vehCanvas.dataset.active = '1';
         $('vehCropHint').hidden = false;
-        vehOutcome('<p><b>A reading came back, but the reader is not sure of it.</b></p>'
-          + '<p>It read <b>' + esc(result.value) + '</b> with confidence ' + Math.round(result.confidence) + ', which is too low to fill the field by itself.</p>'
-          + '<p><button type="button" class="btn small" id="useLowPlate">Use this reading anyway</button> '
-          + 'or drag a tighter box over the plate and press Read selected area.</p>', 'warn');
+        vehOutcome('<p><b>' + esc(T('msg.plateLow')) + '</b></p>'
+          + '<p>' + esc(T('msg.plateLowBody', { value: result.value, conf: Math.round(result.confidence) })) + '</p>'
+          + '<p><button type="button" class="btn small" id="useLowPlate">' + esc(T('msg.useLowPlate')) + '</button> '
+          + esc(T('msg.plateLowHint')) + '</p>', 'warn');
         $('useLowPlate').onclick = function () {
           applyPlate({ value: result.value, confidence: result.confidence, box: result.box });
           $('vehOutcome').innerHTML += offerColour();
@@ -420,13 +420,13 @@
       } else {
         vehCanvas.dataset.active = '1';
         $('vehCropHint').hidden = false;
-        vehOutcome('<p><b>No number plate was read from this frame.</b></p>'
-          + '<p>' + esc(result.reason || 'The plate may be small, at an angle, or in shadow.') + '</p>'
-          + '<p>Drag a box over the plate and press Read selected area. The field was left empty rather than filled with a guess.</p>', 'bad');
+        vehOutcome('<p><b>' + esc(T('msg.plateNone')) + '</b></p>'
+          + '<p>' + esc(result.reason || T('msg.plateNoneReason')) + '</p>'
+          + '<p>' + esc(T('msg.plateNoneBody')) + '</p>', 'bad');
       }
     }).catch(function (err) {
       setVehProgress(false);
-      vehOutcome('<p><b>The reader could not run.</b> ' + esc(err && err.message ? err.message : err) + '</p>', 'bad');
+      vehOutcome('<p><b>' + esc(T('msg.readerFailed')) + '</b> ' + esc(err && err.message ? err.message : err) + '</p>', 'bad');
     });
   }
 
@@ -451,7 +451,7 @@
     load.then(function (res) {
       showVehicle(res.image, res.note || (isVideo ? 'Video frame' : file.name));
     }).catch(function (err) {
-      vehOutcome('<p><b>That file could not be opened.</b> ' + esc(err.message) + '</p>', 'bad');
+      vehOutcome('<p><b>' + esc(T('msg.fileFailed')) + '</b> ' + esc(err.message) + '</p>', 'bad');
     });
     event.target.value = '';
   });
@@ -459,7 +459,7 @@
   $('vehSample').addEventListener('click', function () {
     var img = new Image();
     img.onload = function () { showVehicle(img, 'Sample vehicle photograph'); };
-    img.onerror = function () { vehOutcome('<p><b>The sample photograph did not load.</b></p>', 'bad'); };
+    img.onerror = function () { vehOutcome('<p><b>' + esc(T('msg.sampleFailed')) + '</b></p>', 'bad'); };
     img.crossOrigin = 'anonymous';
     img.src = window.PS04_SAMPLES.vehicle;
   });
@@ -488,8 +488,8 @@
         $('vehCropHint').hidden = true;
         vehCanvas.dataset.active = '0';
       } else {
-        vehOutcome('<p><b>Still nothing readable in that box.</b> ' + esc(result.reason || '') + '</p>'
-          + '<p>Try a tighter box around the characters only, or type the registration number.</p>', 'bad');
+        vehOutcome('<p><b>' + esc(T('msg.cropStillNothing')) + '</b> ' + esc(result.reason || '') + '</p>'
+          + '<p>' + esc(T('msg.cropHint')) + '</p>', 'bad');
       }
     }).catch(function (err) {
       setVehProgress(false);
@@ -553,37 +553,37 @@
         var f = state.fields.reg;
         if (!f.value) {
           setField('reg', result.registration.value, 'document', result.confidence);
-          filled.push('registration number ' + result.registration.value);
+          filled.push(T('check.fieldReg') + ' ' + result.registration.value);
         } else if (f.value.replace(/[^A-Z0-9]/gi, '').toUpperCase() !== result.registration.value.replace(/[^A-Z0-9]/gi, '').toUpperCase()) {
-          notes.push('The document reads <b>' + esc(result.registration.value) + '</b>, which does not match the field (<b>' + esc(f.value) + '</b>). Resolve it before saving.');
+          notes.push(esc(T('msg.docDisagree', { doc: result.registration.value, field: f.value })));
         } else {
-          notes.push('The document agrees with the registration number already entered.');
+          notes.push(esc(T('msg.docAgrees')));
         }
       }
 
       if (result.validity) {
         setField('validity', result.validity.display, 'document', result.confidence);
         state.fields.validity.iso = result.validity.iso;
-        filled.push('validity ' + result.validity.display);
+        filled.push(T('check.fieldValidity') + ' ' + result.validity.display);
       }
 
       if (result.status === 'ok') {
-        var html = '<p><b>Read from the document:</b> ' + esc(filled.join(', ')) + '.</p>'
-          + '<p>Confidence ' + Math.round(result.confidence) + '. Each field is marked as read from the document and stays unconfirmed until the officer confirms it.</p>';
+        var html = '<p><b>' + esc(T('msg.docRead')) + '</b> ' + esc(filled.join(', ')) + '.</p>'
+          + '<p>' + esc(T('msg.docConfidence', { conf: Math.round(result.confidence) })) + '</p>';
         if (result.validity) {
-          html += '<p class="small">Validity taken from the line: ' + esc(result.validity.line) + '</p>';
+          html += '<p class="small">' + esc(T('msg.docValidityLine')) + ' ' + esc(result.validity.line) + '</p>';
         }
         notes.forEach(function (n) { html += '<p>' + n + '</p>'; });
         docOutcome(html, notes.length ? 'warn' : 'ok');
       } else {
-        docOutcome('<p><b>Nothing usable was read from this document.</b></p>'
-          + '<p>No registration number and no validity date were found, so both fields were left as they were rather than filled with a guess. Try a straighter, closer photograph with the whole page in frame, or type the values.</p>', 'bad');
+        docOutcome('<p><b>' + esc(T('msg.docNone')) + '</b></p>'
+          + '<p>' + esc(T('msg.docNoneBody')) + '</p>', 'bad');
       }
       renderSummary();
       renderChecks();
     }).catch(function (err) {
       setDocProgress(false);
-      docOutcome('<p><b>The reader could not run.</b> ' + esc(err && err.message ? err.message : err) + '</p>', 'bad');
+      docOutcome('<p><b>' + esc(T('msg.readerFailed')) + '</b> ' + esc(err && err.message ? err.message : err) + '</p>', 'bad');
     });
   }
 
@@ -594,7 +594,7 @@
       $('docFrameNote').textContent = note || '';
       runDocumentRead(img);
     };
-    img.onerror = function () { docOutcome('<p><b>That document photo could not be opened.</b></p>', 'bad'); };
+    img.onerror = function () { docOutcome('<p><b>' + esc(T('msg.docFailed')) + '</b></p>', 'bad'); };
     img.src = src;
   }
 
@@ -651,13 +651,13 @@
     if (!window.CP.voice.isSupported()) {
       var notice = $('speechSupport');
       notice.className = 'notice warn';
-      notice.innerHTML = '<b>This browser has no speech recognition.</b> Dictation is unavailable here, and the button is hidden rather than left there doing nothing. Chrome or Edge on a laptop or an Android phone will do it. Type the observation in the box below and confirm it the same way.';
+      notice.innerHTML = '<b>' + esc(T('notice.noSpeech')) + '</b> ' + esc(T('notice.noSpeechBody'));
       notice.hidden = false;
       $('recordRow').hidden = true;
       $('speechPrivacy').hidden = true;
       $('readback').hidden = false;
       $('readbackLang').textContent = langLabel(state.obs.lang).replace(/ \(.*\)/, '').toUpperCase();
-      $('obsConfirm').textContent = 'Confirm typed observation';
+      $('obsConfirm').textContent = T('btn.confirmTyped');
       setLangButtons(true);
       return;
     }
