@@ -123,6 +123,8 @@
       'alert.sentAt': 'at',
       'alert.again': 'Send another alert',
       'alert.none': 'Nothing to forward yet.',
+      'receiver.tag': 'NEXT POST SEES',
+      'receiver.note': 'Every value below was confirmed by the officer at this post.',
       'alert.field.plate': 'Registration',
       'alert.field.colour': 'Colour',
       'alert.field.validity': 'Valid upto',
