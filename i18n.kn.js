@@ -106,6 +106,8 @@
     'alert.sentAt': 'ಸಮಯ',
     'alert.again': 'ಇನ್ನೊಂದು ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಿ',
     'alert.none': 'ರವಾನಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.',
+    'receiver.tag': 'ಮುಂದಿನ ಪೋಸ್ಟ್ ಕಾಣುವುದು',
+    'receiver.note': 'ಕೆಳಗಿನ ಪ್ರತಿ ಮೌಲ್ಯವನ್ನೂ ಈ ಪೋಸ್ಟ್‌ನ ಅಧಿಕಾರಿ ಖಚಿತಪಡಿಸಿದ್ದಾರೆ.',
     'alert.field.plate': 'ನೋಂದಣಿ',
     'alert.field.colour': 'ಬಣ್ಣ',
     'alert.field.validity': 'ಮಾನ್ಯವಾಗಿರುವವರೆಗೆ',
