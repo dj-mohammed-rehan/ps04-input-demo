@@ -123,7 +123,7 @@
             <span class="chip" id="chip-docnum" data-src="typed">TYPED</span>
           </div>
           <div class="field-line">
-            <input id="docNumber" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="Chassis or document reference" maxlength="32">
+            <input id="docNumber" class="mono" type="text" autocomplete="off" spellcheck="false" placeholder="Chassis or document reference" data-i18n="field.docNumberPlaceholder" data-i18n-attr="placeholder" maxlength="32">
           </div>
           <p class="field-help" data-i18n="field.docNumberHelp">Typed. Document numbers are not dictated and are not read from a photo.</p>
         </div>
@@ -209,7 +209,7 @@
             <strong data-i18n="readback.title">Read back before it is used</strong>
             <span class="chip" id="readbackLang" data-src="typed">KANNADA</span>
           </div>
-          <textarea id="obsText" rows="4" spellcheck="false" placeholder="The transcript appears here after dictation. The officer can also type in this box."></textarea>
+          <textarea id="obsText" rows="4" spellcheck="false" placeholder="The transcript appears here after dictation. The officer can also type in this box." data-i18n="readback.placeholder" data-i18n-attr="placeholder"></textarea>
           <div class="readback-actions">
             <button type="button" class="btn primary" id="obsConfirm" data-i18n="btn.confirmTranscript">Confirm transcript</button>
             <button type="button" class="btn" id="obsClear" data-i18n="btn.dictateAgain">Dictate again</button>
@@ -257,7 +257,7 @@
         <div class="field">
           <div class="field-head"><label for="alertReason" data-i18n="alert.reason">Reason for the alert</label></div>
           <div class="field-line">
-            <input id="alertReason" type="text" autocomplete="off" placeholder="For example: document expired, load not covered, vehicle turned back">
+            <input id="alertReason" type="text" autocomplete="off" placeholder="For example: document expired, load not covered, vehicle turned back" data-i18n="alert.reasonPlaceholder" data-i18n-attr="placeholder">
           </div>
         </div>
 
