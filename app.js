@@ -462,7 +462,7 @@
     var img = new Image();
     img.onload = function () { showVehicle(img, 'Sample vehicle photograph'); };
     img.onerror = function () { vehOutcome('<p><b>The sample photograph did not load.</b></p>', 'bad'); };
-    img.src = 'sample-vehicle.jpg';
+    img.src = window.PS04_SAMPLES.vehicle;
   });
 
   $('vehClear').addEventListener('click', function () {
@@ -608,7 +608,7 @@
   });
 
   $('docSample').addEventListener('click', function () {
-    showDocument('sample-rc.png', 'Sample registration certificate');
+    showDocument(window.PS04_SAMPLES.rc, 'Sample registration certificate');
   });
 
   $('docClear').addEventListener('click', function () {
