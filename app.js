@@ -964,9 +964,7 @@
 
   function setInterfaceLanguage(code) {
     window.CP.i18n.set(code);
-    document.querySelectorAll('[data-uilang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.dataset.uilang === code ? 'true' : 'false');
-    });
+    if ($('uiLang')) $('uiLang').value = code;
     ['reg', 'colour', 'docNumber', 'validity'].forEach(renderField);
     renderSummary();
     renderChecks();
@@ -979,9 +977,10 @@
     }
   }
 
-  document.querySelectorAll('[data-uilang]').forEach(function (b) {
-    b.addEventListener('click', function () { setInterfaceLanguage(b.dataset.uilang); });
-  });
+  var uiLangSelect = $('uiLang');
+  if (uiLangSelect) {
+    uiLangSelect.addEventListener('change', function () { setInterfaceLanguage(uiLangSelect.value); });
+  }
 
   selectLang('kn-IN');
   initVoice();
